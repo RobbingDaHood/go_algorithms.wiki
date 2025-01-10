@@ -60,6 +60,8 @@ Experience with live production setup is needed, but some sensible defaults for 
 1. Minimum number of requests: 20
 1. Sliding window size: 10 seconds
 
+Not much can be done than sending a good error message back in this case. 
+
 ## Timeouts
 
 1. `GET /report/{id}`:
