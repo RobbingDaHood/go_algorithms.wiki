@@ -31,3 +31,4 @@ Can MiniIO hand the load?
 1. https://blog.min.io/install-minio-distributed-mode-aws-ec2/ 
 1. https://min.io/docs/minio/linux/operations/concepts/erasure-coding.html#minio-ec-parity
     1. We need higher parity for hot storage than cold storage 
+1. When reading files: https://min.io/docs/minio/container/index.html
