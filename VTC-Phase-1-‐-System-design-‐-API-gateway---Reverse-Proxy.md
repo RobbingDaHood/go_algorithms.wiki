@@ -13,8 +13,8 @@
     1. Beside the file upload then all other current request/responses are planned to be HTTP REST based. Typical size is around 10 KB, dominated by the unicode bodies. 
 
 # Technology agnostic solutions 
-Build on 
 
+Solutions described in without a concrete technology in mind. 
 
 ## Rate limiting 
 
