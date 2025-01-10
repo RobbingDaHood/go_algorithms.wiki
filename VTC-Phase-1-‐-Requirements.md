@@ -43,6 +43,7 @@ If there is more time in the phase or it is trivial to implement:
 1. Postponed to later phase
     1. Owner of the report can delete the file and report
     1. Admin can delete the file and report
+    1. Rerun all engines on a past file
     1. Privileged users can get more resources for engines with higher priority
     1. Community phase: Comment report, tag reports
     1. Aggregate reports phase: Search reports by tag, get statistics on all reports etc. 
