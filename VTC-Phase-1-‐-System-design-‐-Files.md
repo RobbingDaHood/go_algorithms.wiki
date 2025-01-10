@@ -1,6 +1,7 @@
 # Responsibilities 
 
 1. Multipart uploads of files
+    1. Recommended for files bigger than 100 MB
 1. Make files available for engines 
 1. Move files to cold storage after a days time 
 1. Ensure duplicated files are not uploaded 
