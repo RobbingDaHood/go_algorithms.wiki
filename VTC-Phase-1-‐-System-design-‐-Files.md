@@ -14,12 +14,6 @@
 
 # Solution
 
-## Avoid a report backend service in front of the file system
-
-1. Expose a `GET /report?fileId=X` on report api. 
-    1. Benefit: The file api just returns a file id and has no coupling to report
-    1. Drawback: Report api need to support lookups on reports based on file id. 
-    1. Future: There could be multiple reports on the same file, so it would need to return a list sorted by date
 
 ## Sharding 
 
@@ -46,6 +40,15 @@ Alternatively we could consider it a cache that should prevent popular files fro
 What are the risk of collision? 
 
 We are uploading a lot of file. 
+
+## Avoid a report backend service in front of the file system
+
+1. Expose a `GET /report?fileId=X` on report api. 
+    1. Benefit: The file api just returns a file id and has no coupling to report
+    1. Drawback: Report api need to support lookups on reports based on file id. 
+    1. Future: There could be multiple reports on the same file, so it would need to return a list sorted by date
+
+How to make a quick lookup in the already uploaded table before initializing a upload? Without using a backend service?
 
 ## Alternatives
 
