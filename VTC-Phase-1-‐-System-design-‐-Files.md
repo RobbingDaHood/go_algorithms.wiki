@@ -49,4 +49,4 @@ Can MiniIO hand the load?
         1. `POST /example-object?uploadId=AAAsb2FkIElEIGZvciBlbHZpbmcncyWeeS1tb3ZpZS5tMnRzIRRwbG9hZA`
 1. Upload a file in no parts: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#API_PutObject_Examples
         1. `PUT /my-image.jpg`
-1. Bucket based distribution: Acc
+1. Bucket based distribution: Easy to implement if we go by date: https://github.com/RobbingDaHood/go_algorithms/wiki/VTC-Phase-1-%E2%80%90-System-design-%E2%80%90-Sharding
