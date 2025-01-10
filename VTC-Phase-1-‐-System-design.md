@@ -6,12 +6,12 @@ graph TD
 
     FileAPI[File Server] --> FileColdStorage[(Cold storage)]
     FileAPI[File Server] --> FileHotStorage[(Hot storage)]
-    FileAPI[File Server] -->|publish| NewFileQueue-Fanout
+    FileAPI[File Server] -->|publish| FileReadyForProcess-Fanout
 ``` 
 
 ```mermaid
 graph TD
-    Engine1,2,..X -->|subscribe| NewFileQueue-Fanout
+    Engine1,2,..X -->|subscribe| FileReadyForProcess-Fanout
     Engine1,2,..X -->|publish| NewEngineResultQueue-Fanout
     Engine1,2,..X -->|read file| FileAPI[File Server]
 ``` 
@@ -19,11 +19,8 @@ graph TD
 ```mermaid
 graph TD
     ApiGaveway --> ReportAPI
-
-    ReportAPI -->|subscribe| NewFileQueue-Fanout
-
+    ReportAPI -->|subscribe| FileReadyForProcess-Fanout
     ReportAPI -->|subscribe| NewEngineResultQueue-Fanout
-
     ReportAPI[Report Api] -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
 
