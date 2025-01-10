@@ -74,7 +74,9 @@ I were not able to find any online benchmark tests on huge file uploads. So have
 
 [Basic setup](https://blog.nginx.org/blog/rate-limiting-nginx)
 
-### 
+### Caching 
+
+[Basic setup](https://docs.nginx.com/nginx/admin-guide/content-cache/content-caching/)
 
 ## HAProxy 
 
