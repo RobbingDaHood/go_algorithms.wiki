@@ -57,7 +57,7 @@ Suggestion:
 
 Experience with live production setup is needed, but some sensible defaults for both could be: 
 1. Failure rate threshold: 50%
-1. Minimum number of requests: 20
+1. Minimum number of requests: 240 (2 times expected average pr. second)
 1. Sliding window size: 10 seconds
 
 Not much can be done than sending a good error message back in this case. 
@@ -65,7 +65,18 @@ Not much can be done than sending a good error message back in this case.
 ## Timeouts
 
 1. `GET /report/{id}`:
+    1. We expect to respond in milliseconds. 
+    1. So 10 sec. could be fine. 
 1. `POST /file`: 
+    1. Depends on the size in the multipart upload, the bandwith and the performance of the storage. 
+    1. Lets start by setting the timeout to 150% of what the expected time is.
+
+## Retries
+
+1. `GET /report/{id}`:
+    1. 5 retires within the timeout limit * 6.
+1. `POST /file`: 
+    1. If we minimize the cache here then I think we also gave up the possibility of a retry. Should be easy to test. If not, then 5 retires within the timeout limit * 6.
 
 # Technology 
 
