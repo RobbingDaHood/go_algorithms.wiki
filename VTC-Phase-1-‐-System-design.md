@@ -1,7 +1,5 @@
 # General overview
 
-No sharding 
-
 ```mermaid
 graph TD
     ApiGaveway --> FileAPI
@@ -33,3 +31,8 @@ graph TD
 
 Use `SHA256` for unique id of the file and use the same for the report id. 
 
+Reports will be prefixed the file `SHA256` and then the unique id of the report. 
+
+`GET /files/{SHA256}/reports/{id_of_report}` 
+
+The id is just a running integer on when it were created. 
