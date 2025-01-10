@@ -39,6 +39,17 @@ Suggestion:
 1. Global 
     1. X MB/min pr. second total (80% of max bandwidth OR file upload backend capacity whichever is smallest) 
 
+## Caching 
+ 
+1. `GET /report/{id}`:
+    1. Cache http status code 200 responses respecting `proxy_ignore_headers Cache-Control Expires`
+        1. The report will change a lot during the first minutes of creation, because it keeps getting engine results. After all engine results are received then it would be immutable. 
+    1. Cache 404 for 1 minute
+    1. `add_header X-Cache-Status` just as a nice to have for the clients.
+    1. Max size: Hard to come with a good estimate but lets start with a couple of GBs or whatever we can spare. 
+1. `POST /file`: 
+    1. Ensure as little caching is happening as possible: Especially we do not want disk writes of file caches. No need to use resources on that kind of security for the users. They can upload again if it fails, because they likely still have access to the file. 
+
 # Technology 
 
 ## NGINX
