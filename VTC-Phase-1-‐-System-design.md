@@ -3,25 +3,26 @@
 ```mermaid
 graph TD
     ApiGaveway --> FileAPI
-    ApiGaveway --> ReportAPI
 
     FileAPI[File Server] --> FileColdStorage[(Cold storage)]
     FileAPI[File Server] --> FileHotStorage[(Hot storage)]
     FileAPI[File Server] -->|publish| NewFileQueue-Fanout
+``` 
 
-    NewFileQueue-Fanout --> ReportAPI
+```mermaid
+graph TD
+    Engine1,2,..X -->|subscribe| NewFileQueue-Fanout
+    Engine1,2,..X -->|publish| NewEngineResultQueue-Fanout
+    Engine1,2,..X -->|read file| FileAPI[File Server]
+``` 
 
-    NewFileQueue-Fanout -->|subscribe| Engine1
-    NewFileQueue-Fanout -->|subscribe| Engine2
-    NewFileQueue-Fanout -->|subscribe| EngineX
+```mermaid
+graph TD
+    ApiGaveway --> ReportAPI
 
-    Engine1 -->|publish| NewEngineResultQueue-Fanout
-    Engine2 -->|publish| NewEngineResultQueue-Fanout
-    EngineX -->|publish| NewEngineResultQueue-Fanout
+    ReportAPI -->|subscribe| NewFileQueue-Fanout
 
-    NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
-    NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
-    NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
+    ReportAPI -->|subscribe| NewEngineResultQueue-Fanout
 
     ReportAPI[Report Api] -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
