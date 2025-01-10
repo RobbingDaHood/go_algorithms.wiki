@@ -1,8 +1,3 @@
-# Responsibility 
-
-1. Partition the data so it is evenly distributed
-1. 
-
 # Observations 
 
 1. The reports are independent to a large degree from the files. They solely contain some metadata on the files. 
@@ -16,4 +11,8 @@
 1. Reports and files sharding does not need to match each other. 
 1. It is an advantage that the engines are executed close to the file shard? 
 1. Files get outdated very quickly: So sharding based on time of creation could be an advantage and then just let the full shard go to cold storage. 
-1. 
+
+# Choice 
+
+1. Files: Main key is date of upload, keep two days of shards live, the rest go to cold storage. 
+1. Reports: Main key is hashed, there is less data so we can keep it all alive. 
