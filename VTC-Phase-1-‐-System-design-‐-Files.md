@@ -21,6 +21,18 @@
     1. Drawback: Report api need to support lookups on reports based on file id. 
     1. Future: There could be multiple reports on the same file, so it would need to return a list sorted by date
 
+## Sharding 
+
+Bucket based distribution: Easy to implement if we go by date: https://github.com/RobbingDaHood/go_algorithms/wiki/VTC-Phase-1-%E2%80%90-System-design-%E2%80%90-Sharding
+
+This would require having a external mapping from hash of the file to the "full path of the file", for lookup. 
+
+That also ensures that we do not upload the same files twice 
+
+## Avoid uploading similar files 
+
+We need to store the hash of the file and then make a lookup when trying to upload a new file. 
+
 ## Alternatives
 
 1. MinIO: Seems to be market leader and mature 
@@ -49,4 +61,3 @@ Can MiniIO hand the load?
         1. `POST /example-object?uploadId=AAAsb2FkIElEIGZvciBlbHZpbmcncyWeeS1tb3ZpZS5tMnRzIRRwbG9hZA`
 1. Upload a file in no parts: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#API_PutObject_Examples
         1. `PUT /my-image.jpg`
-1. Bucket based distribution: Easy to implement if we go by date: https://github.com/RobbingDaHood/go_algorithms/wiki/VTC-Phase-1-%E2%80%90-System-design-%E2%80%90-Sharding
