@@ -13,7 +13,17 @@
 # Solution
 
 
+## Alternatives
 
+1. MinIO: Seems to be market leader and mature 
+1. Ceph/Rook: Also popular but Rook depends on Kubernetes
+1. Ceph: Some find it advanced to setup on its own, but now there are no Kubernetes dependency 
+
+I will just go with MiniIO for now. 
+
+# Performance
+
+Can MiniIO hand the load? 
 
 # Setup notes 
 
