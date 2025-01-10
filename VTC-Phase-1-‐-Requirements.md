@@ -24,6 +24,11 @@
     1. Engine result
 1. [ ] Create a estimate on resources needed to support the engines 
 1. [ ] Create a estimate on expected time between uploading of the file to the report is complete with all engine results 
+1. [ ] Pick technologies that avoid vendor lock-in
+1. [ ] Setup surveillance of the system so the following is transparent
+    1. Performance
+    1. Errors 
+    1. Load
 
 # Bonus 
 
