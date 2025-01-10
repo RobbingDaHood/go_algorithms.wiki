@@ -2,6 +2,7 @@
 
 1. Multipart uploads of files
     1. Recommended for files bigger than 100 MB
+    1. Remember to cleanup in case the multipart does not succeed 
 1. Make files available for engines 
 1. Move files to cold storage after a days time 
 1. Ensure duplicated files are not uploaded 
@@ -33,3 +34,7 @@ Can MiniIO hand the load?
 1. https://min.io/docs/minio/linux/operations/concepts/erasure-coding.html#minio-ec-parity
     1. We need higher parity for hot storage than cold storage 
 1. When reading files: https://min.io/docs/minio/container/index.html
+1. MiniIO support AWS interface: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html 
+    1. Create upload: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html#API_CreateMultipartUpload_Examples
+    1. Upload part: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html#API_UploadPart_Examples
+    1. Complete upload: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html#API_CompleteMultipartUpload_Examples
