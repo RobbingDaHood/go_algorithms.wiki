@@ -35,7 +35,7 @@ Can MiniIO hand the load?
 
 # Setup notes 
 
-1. https://min.io/docs/minio/linux/operations/install-deploy-manage/deploy-minio-multi-node-multi-drive.html?ref=docs-redirect
+1. Horizontal scaling minio setup: https://min.io/docs/minio/linux/operations/install-deploy-manage/deploy-minio-multi-node-multi-drive.html?ref=docs-redirect
 1. https://blog.min.io/install-minio-distributed-mode-aws-ec2/ 
 1. https://min.io/docs/minio/linux/operations/concepts/erasure-coding.html#minio-ec-parity
     1. We need higher parity for hot storage than cold storage 
@@ -49,3 +49,4 @@ Can MiniIO hand the load?
         1. `POST /example-object?uploadId=AAAsb2FkIElEIGZvciBlbHZpbmcncyWeeS1tb3ZpZS5tMnRzIRRwbG9hZA`
 1. Upload a file in no parts: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#API_PutObject_Examples
         1. `PUT /my-image.jpg`
+1. Bucket based distribution: Acc
