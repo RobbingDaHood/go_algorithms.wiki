@@ -18,11 +18,21 @@
 
 ### Performance 
 
-[They claim to be able to handle `54,684` Requests pr. second with 10 KB size requests on on CPU](https://blog.nginx.org/blog/testing-the-performance-of-nginx-and-nginx-plus-web-servers) 
+[They claim to be able to handle `54K` Requests pr. second with 10 KB size requests on on CPU](https://blog.nginx.org/blog/testing-the-performance-of-nginx-and-nginx-plus-web-servers) 
+
+[This benchmark test clains around `20K` REquests pr. second](https://openbenchmarking.org/test/pts/nginx&eval=07b0c6dd86139cb482282af27635e03db21c92c1#metrics). I did try to find the details of the test, without luck: But still it indicates that NGINX should not become a bottleneck. 
 
 #### Optiomization tips
 
 1. https://codedamn.com/news/backend/performance-tuning-benchmarking-optimization 
+
+### Handle large file uploads 
+
+#### Client-side multipart upload?  
+
+### Rate limiting 
+
+### 
 
 ## HAProxy 
 
