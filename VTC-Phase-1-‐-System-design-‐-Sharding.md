@@ -11,7 +11,7 @@
 1. We would like to avoid uploading the same file multiple times
     1. Could be avoided by a query on the reports first? Lesser evil? 
 
-# Conclutions
+# Conclusions
 
 1. Reports and files sharding does not need to match each other. 
 1. It is an advantage that the engines are executed close to the file shard? 
