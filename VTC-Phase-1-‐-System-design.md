@@ -25,5 +25,5 @@ graph TD
     NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
     NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
 
-    ReportAPI[File Server] -->|Archives Files| ReportDatabase[(ReportDatabase)]
+    ReportAPI[Report Api] -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
