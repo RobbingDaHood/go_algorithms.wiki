@@ -2,7 +2,7 @@
 
 
 
-#### Client-side multipart upload
+#### Multipart upload
 
 All browsers support this, at least through javascript libraries. So we can use this feature both from the browser and the exposed api. 
 
