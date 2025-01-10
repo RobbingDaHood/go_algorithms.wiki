@@ -15,4 +15,12 @@ All the engines can push events on the queue. At least one instance of the Repor
     1. If we do not then the report service likely need to send restart events to the `FileReadyForProcessQueue` after a while, if it did not recieve a result. Then that means that it needs to know the total range of engines etc. 
     1. There could be a performance gain on not needing to guarantee delivery. 
 
+# Alternatives 
+
+If the primary concern is high scalability then "Apache Kafka" and "Apache Pulsar" gets the highest recommendations. 
+
+"FIND SOME DATA"
+
+"Apache pulsar" is the new kid on the block while "Apache Kafka" is established and more mature. 
+
 
