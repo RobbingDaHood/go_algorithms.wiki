@@ -32,8 +32,9 @@ Suggestion:
     1. 10-20 Requests pr. second pr. IP 
     1. Fixed window is likely fine and simple to implement. 
 1. `POST /file`: 
-    1. X MB/min pr. second total (80% of max bandwidth) 
     1. 10 MB/min pr. second pr. IP 
+1. Global 
+    1. X MB/min pr. second total (80% of max bandwidth) 
 
 # Technology 
 
