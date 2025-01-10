@@ -33,6 +33,10 @@ That also ensures that we do not upload the same files twice
 
 We need to store the hash of the file and then make a lookup when trying to upload a new file. 
 
+## What is the performance of the lookup table? 
+
+TBD 
+
 ## Alternatives
 
 1. MinIO: Seems to be market leader and mature 
