@@ -25,7 +25,6 @@ Keep in mind that the file upload maybe will use multipart uploads. Resulting in
 1. Pr. user: In "Phase 1" there are no users at all, but in future phases we could support separate limits for non-users, users and premium users. 
 1. Pr. ipadress: Is likely fine. Only concern is that there could be organisations that would use the site a lot: They will likely have multiple users focused on same IPs wanting to upload files. That could be fixed by the introduction of users in a later phase. 
 1. Pr. Endpoint: There will be much more data through the upload file endpoint than any of the others. There will be more requests on the reports. 
-
 1. Bursts: There could be some users that urgently need a file to be checked ASAP. Later when we introduce users they could get priority: But beside that there seems little motivation to scale up for exceptional peak load. If global capacity is reached then users likely can try again a bit later. 
 1. Fair distribution: Is quite important because we want as many users to use the system as possible. The ones that experience a limit did get something uploaded AND as many users should experience being able to upload something. 
 
