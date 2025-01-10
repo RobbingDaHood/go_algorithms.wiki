@@ -24,6 +24,8 @@
 
 # Bonus 
 
+If there is more time in the phase or it is trivial to implement:
+
 1. [ ] create user
 1. [ ] login user
 1. [ ] link reports to the user 
