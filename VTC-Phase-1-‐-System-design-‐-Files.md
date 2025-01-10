@@ -36,5 +36,10 @@ Can MiniIO hand the load?
 1. When reading files: https://min.io/docs/minio/container/index.html
 1. MiniIO support AWS interface: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html 
     1. Create upload: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html#API_CreateMultipartUpload_Examples
+        1. `POST /example-object?uploads`
     1. Upload part: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html#API_UploadPart_Examples
+        1. `PUT /example-object?partNumber=1&uploadId=VCVsb2FkIElEIGZvciBlbZZpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZR `
     1. Complete upload: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html#API_CompleteMultipartUpload_Examples
+        1. `POST /example-object?uploadId=AAAsb2FkIElEIGZvciBlbHZpbmcncyWeeS1tb3ZpZS5tMnRzIRRwbG9hZA`
+1. Upload a file in no parts: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#API_PutObject_Examples
+        1. `PUT /my-image.jpg`
