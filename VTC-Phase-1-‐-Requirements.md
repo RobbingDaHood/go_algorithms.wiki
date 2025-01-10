@@ -5,7 +5,7 @@
     1. 100K to 1G bytes
     1. Millions of users pr day: Unlikely they all upload a file each day. 
 1. [ ] Create a report when a file is uploaded
-1. [ ] Report are available to all users after creation
+1. [ ] Report can be viewed all users after creation
 1. [ ] Report contains at minimum the following fields
     1. File name 
     1. File hash 
