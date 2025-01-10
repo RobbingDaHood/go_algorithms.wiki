@@ -78,3 +78,5 @@ Can MiniIO hand the load?
         1. `POST /example-object?uploadId=AAAsb2FkIElEIGZvciBlbHZpbmcncyWeeS1tb3ZpZS5tMnRzIRRwbG9hZA`
 1. Upload a file in no parts: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#API_PutObject_Examples
         1. `PUT /my-image.jpg`
+1. Implement life cycles on buckets: https://min.io/docs/minio/linux/administration/object-management/transition-objects-to-minio.html 
+    1. This could avoid needing to create manual buckets and consider when they should move + consider finding the id etc. 
