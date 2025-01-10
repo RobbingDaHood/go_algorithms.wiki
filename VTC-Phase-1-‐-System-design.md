@@ -27,3 +27,9 @@ graph TD
 
     ReportAPI[Report Api] -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
+
+
+# Keys 
+
+Use `SHA256` for unique id of the file and use the same for the report id. 
+
