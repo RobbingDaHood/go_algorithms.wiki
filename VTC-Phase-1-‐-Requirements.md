@@ -13,6 +13,7 @@
     1. Date of uploading the file
 1. [ ] Return the report id to the uploader of the file
 1. [ ] Execute all engines on the file when it is uploaded 
+1. [ ] Implement a configurable timeout on the engines
 1. [ ] Each engine publish their result as either
     1. Invalid file
     1. Undetected
@@ -21,6 +22,9 @@
 1. [ ] Report subscribe to engine results and presents the result in the report: at minimum the following fields pr. result:
     1. Engine name
     1. Engine result
+1. [ ] Create a estimate on resources needed to support the engines 
+    1. 100K to 1G bytes
+    1. Millions of users pr day: Unlikely they all upload a file each day. 
 
 # Bonus 
 
