@@ -26,15 +26,19 @@ Keep in mind that the file upload maybe will use multipart uploads. Resulting in
 1. Pr. ipadress: Is likely fine. Only concern is that there could be organisations that would use the site a lot: They will likely have multiple users focused on same IPs wanting to upload files. That could be fixed by the introduction of users in a later phase. 
 1. Pr. Endpoint: There will be much more data through the upload file endpoint than any of the others. There will be more requests on the reports. 
 
+1. Bursts: There could be some users that urgently need a file to be checked ASAP. Later when we introduce users they could get priority: But beside that there seems little motivation to scale up for exceptional peak load. If global capacity is reached then users likely can try again a bit later. 
+1. Fair distribution: Is quite important because we want as many users to use the system as possible. The ones that experience a limit did get something uploaded AND as many users should experience being able to upload something. 
+
 Suggestion: 
 1. `GET /report/{id}`: 
     1. 200 Request pr. second total 
     1. 10-20 Requests pr. second pr. IP 
     1. Fixed window is likely fine and simple to implement. 
 1. `POST /file`: 
-    1. 10 MB/min pr. second pr. IP 
+    1. 10 MB/min pr. second pr. IP
+    1. One GB would take around 1½ hour to upload. We could increase this limit if needed. 
 1. Global 
-    1. X MB/min pr. second total (80% of max bandwidth) 
+    1. X MB/min pr. second total (80% of max bandwidth OR file upload backend capacity whichever is smallest) 
 
 # Technology 
 
