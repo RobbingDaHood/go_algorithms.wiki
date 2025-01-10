@@ -50,6 +50,21 @@ Suggestion:
 1. `POST /file`: 
     1. Ensure as little caching is happening as possible: Especially we do not want disk writes of file caches. No need to use resources on that kind of security for the users. They can upload again if it fails, because they likely still have access to the file. 
 
+## Circuit breaker
+
+1. `GET /report/{id}`:
+1. `POST /file`: 
+
+Experience with live production setup is needed, but some sensible defaults for both could be: 
+1. Failure rate threshold: 50%
+1. Minimum number of requests: 20
+1. Sliding window size: 10 seconds
+
+## Timeouts
+
+1. `GET /report/{id}`:
+1. `POST /file`: 
+
 # Technology 
 
 ## NGINX
