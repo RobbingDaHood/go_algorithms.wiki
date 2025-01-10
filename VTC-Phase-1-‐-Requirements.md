@@ -23,8 +23,7 @@
     1. Engine name
     1. Engine result
 1. [ ] Create a estimate on resources needed to support the engines 
-    1. 100K to 1G bytes
-    1. Millions of users pr day: Unlikely they all upload a file each day. 
+1. [ ] Create a estimate on expected time between uploading of the file to the report is complete with all engine results 
 
 # Bonus 
 
