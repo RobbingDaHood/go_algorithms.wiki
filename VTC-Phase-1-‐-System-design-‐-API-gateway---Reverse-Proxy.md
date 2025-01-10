@@ -1,0 +1,68 @@
+# Purpose 
+
+1. Decoupling backend from clients. 
+1. Centralized Access Control
+1. Simplified Client Communication
+1. Service Discovery, Load Balancing and feature toggling (A/B testing)
+1. Improved Performance
+
+# Challenges 
+
+1. Uploading 1GB files are long lasting sessions: Prevent thread and memory starvation on apigateway
+1. Handle million of users pr. day. (Around 120 pr. second) 
+    1. Beside the file upload then all other current request/responses are planned to be HTTP REST based. Typical size is around 10 KB, dominated by the unicode bodies. 
+
+# Technology agnostic solutions 
+Build on 
+
+
+## Rate limiting 
+
+Purpose: Ensure the backend is not overloaded with client requests and that the resources are distributed somewhat equal between all clients. 
+
+Keep in mind that the file upload maybe will use multipart uploads. Resulting in one client having multiple parallel long lasting connections. 
+
+1. Pr. user: In "Phase 1" there are no users at all, but in future phases we could support separate limits for non-users, users and premium users. 
+1. Pr. ipadress: Is likely fine. Only concern is that there could be organisations that would use the site a lot: They will likely have multiple users focused on same IPs wanting to upload files. That could be fixed by the introduction of users in a later phase. 
+1. Pr. Endpoint: There will be much more data through the upload file endpoint than any of the others. There will be more requests on the reports. 
+
+Suggestion: 
+1. `GET /report/{id}`: 
+    1. 200 Request pr. second total 
+    1. 10-20 Requests pr. second pr. IP 
+    1. Fixed window is likely fine and simple to implement. 
+1. `POST /file`: 
+    1. X MB/min pr. second total (80% of max bandwidth) 
+    1. 10 MB/min pr. second pr. IP 
+
+# Technology 
+
+## NGINX
+
+### Performance 
+
+[They claim to be able to handle `54K` Requests pr. second with 10 KB size requests on on CPU](https://blog.nginx.org/blog/testing-the-performance-of-nginx-and-nginx-plus-web-servers) 
+
+[This benchmark test clains around `20K` REquests pr. second](https://openbenchmarking.org/test/pts/nginx&eval=07b0c6dd86139cb482282af27635e03db21c92c1#metrics). I did try to find the details of the test, without luck: But still it indicates that NGINX should not become a bottleneck. 
+
+#### Optiomization tips
+
+1. https://codedamn.com/news/backend/performance-tuning-benchmarking-optimization 
+1. https://blog.nginx.org/blog/performance-tuning-tips-tricks
+1. https://stackoverflow.com/questions/7395876/nginx-serving-static-large-file
+
+### Large file uploads 
+
+I were not able to find any online benchmark tests on huge file uploads. So have to perform benchmark tests before going to production. 
+
+### Rate limiting 
+
+[Basic setup](https://blog.nginx.org/blog/rate-limiting-nginx)
+
+### 
+
+## HAProxy 
+
+## Kong 
+
+## Traefik
