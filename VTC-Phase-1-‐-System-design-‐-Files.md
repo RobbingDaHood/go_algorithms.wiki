@@ -37,6 +37,16 @@ We need to store the hash of the file and then make a lookup when trying to uplo
 
 TBD 
 
+It does need to contain all hashes ever uploaded. 
+
+Alternatively we could consider it a cache that should prevent popular files from being uploaded. 
+
+## What hashing function to use? 
+
+What are the risk of collision? 
+
+We are uploading a lot of file. 
+
 ## Alternatives
 
 1. MinIO: Seems to be market leader and mature 
