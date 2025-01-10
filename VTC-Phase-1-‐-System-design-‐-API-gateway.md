@@ -26,9 +26,9 @@
 
 1. https://codedamn.com/news/backend/performance-tuning-benchmarking-optimization 
 
-### Handle large file uploads 
+### Multipart uploads 
 
-#### Client-side multipart upload?  
+See [Files: multipart-upload](https://github.com/RobbingDaHood/go_algorithms/wiki/VTC-Phase-1-%E2%80%90-System-design-%E2%80%90-Files#multipart-upload)
 
 ### Rate limiting 
 
