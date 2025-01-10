@@ -1,9 +1,11 @@
-# Final system design 
+# General overview
+
+No sharding 
 
 ```mermaid
 graph TD
-    ApiGaveway --> FileAPI
-    ApiGaveway --> ReportAPI
+    ApiGateway --> FileAPI
+    ApiGateway --> ReportAPI
 
     FileAPI[File Server] -->|Archives Files| ColdStorage[(Cold storage)]
     FileAPI[File Server] -->|Archives Files| HotStorage[(Hot storage)]
