@@ -15,14 +15,18 @@
 1. [ ] Execute all engines on the file when it is uploaded 
 1. [ ] Each engine publish their result as either
     1. Invalid file
-    1. 
-1. [ ] Files are stored indefinitely 
-
+    1. Undetected
+    1. Malicious 
+    1. Timed out
+1. [ ] Report subscribe to engine results and presents the result in the report: at minimum the following fields pr. result:
+    1. Engine name
+    1. Engine result
 
 # Bonus 
 
 1. [ ] create user
 1. [ ] login user
+1. [ ] link reports to the user 
 
 # Excluded
 
@@ -30,4 +34,6 @@
     1. Owner of the report can delete the file and report
     1. Admin can delete the file and report
     1. Privileged users can get more resources for engines with higher priority
-1. 
+    1. Community phase: Comment report, tag reports
+    1. Aggregate reports phase: Search reports by tag, get statistics on all reports etc. 
+    1. Aggregate engine results phase: As owner of engine or admin see performance of the engine. Like reporting on false positives/negatives (compared to other engines), timeouts etc. 
