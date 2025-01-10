@@ -4,11 +4,11 @@ No sharding
 
 ```mermaid
 graph TD
-    ApiGateway --> FileAPI
-    ApiGateway --> ReportAPI
+    ApiGaveway --> FileAPI
+    ApiGaveway --> ReportAPI
 
-    FileAPI[File Server] -->|Archives Files| ColdStorage[(Cold storage)]
-    FileAPI[File Server] -->|Archives Files| HotStorage[(Hot storage)]
+    FileAPI[File Server] --> FileColdStorage[(Cold storage)]
+    FileAPI[File Server] --> FileHotStorage[(Hot storage)]
     FileAPI[File Server] -->|publish| NewFileQueue-Fanout
 
     NewFileQueue-Fanout --> ReportAPI
@@ -24,4 +24,6 @@ graph TD
     NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
     NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
     NewEngineResultQueue-Fanout -->|subscribe| ReportAPI
+
+    ReportAPI[File Server] -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
