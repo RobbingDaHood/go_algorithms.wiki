@@ -87,7 +87,9 @@ db.files.findOne(
 );
 ``` 
 
-## Should the document database read directly from the message queue? 
+## Should the document database read directly from the message queue?
+
+Motivation: Simpler setup is cheaper to maintain, if there are no costly drawbacks.  
 
 1. Connectors/Sinks to pulsar: MongoDB and elasticsearch are officially supported with "Pulsar sink connector". 
     1. The connector is defined on the message system side: So it leaks knowledge about specific consumers into the message system. 
