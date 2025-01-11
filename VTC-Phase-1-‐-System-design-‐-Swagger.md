@@ -7,7 +7,7 @@ paths:
   /files:
     put:
       summary: Upload a file
-      description: Upload a file in chunks and finalize the upload once all parts are received.
+      description: Upload a file as a single file. If it is more than 100 MB then it is recommended to use the multipart upload: See `POST /files/{file_id}/upload/parts`. 
       operationId: uploadFile
       requestBody:
         content:
@@ -33,45 +33,6 @@ paths:
                     description: The ID of the uploaded file.
         '400':
           description: Bad request, invalid file upload or missing data.
-        '500':
-          description: Internal server error during upload process.
-
-  /files/{file_id}/reports/{report_id}:
-    get:
-      summary: Fetch report for a specific file
-      description: Fetch the report automatically generated when a file is uploaded, based on file and report IDs.
-      operationId: getFileReport
-      parameters:
-        - name: file_id
-          in: path
-          required: true
-          description: The ID of the uploaded file.
-          schema:
-            type: string
-        - name: report_id
-          in: path
-          required: true
-          description: The ID of the generated report.
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Report retrieved successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  reportId:
-                    type: string
-                    description: The ID of the report.
-                  reportContent:
-                    type: string
-                    description: The content or URL to the generated report.
-        '404':
-          description: Report or file not found.
-        '500':
-          description: Internal server error.
 
   /files/{file_id}/upload/parts:
     post:
@@ -139,4 +100,41 @@ paths:
           description: Missing parts or incomplete upload.
         '500':
           description: Internal server error during upload completion.
+
+  /files/{file_id}/reports/{report_id}:
+    get:
+      summary: Fetch report for a specific file
+      description: Fetch the report automatically generated when a file is uploaded, based on file and report IDs.
+      operationId: getFileReport
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          description: The ID of the uploaded file.
+          schema:
+            type: string
+        - name: report_id
+          in: path
+          required: true
+          description: The ID of the generated report.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Report retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reportId:
+                    type: string
+                    description: The ID of the report.
+                  reportContent:
+                    type: string
+                    description: The content or URL to the generated report.
+        '404':
+          description: Report or file not found.
+        '500':
+          description: Internal server error.
 ```
