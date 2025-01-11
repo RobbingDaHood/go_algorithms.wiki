@@ -18,10 +18,11 @@ graph TD
 
 ```mermaid
 graph TD
-    ApiGaveway --> ReportAPI
-    ReportAPI -->|subscribe| FileReadyForProcess-Fanout
-    ReportAPI -->|subscribe| NewEngineResultQueue-Fanout
-    ReportAPI[Report Api] -->|Archives Files| ReportDatabase[(ReportDatabase)]
+    ApiGaveway --> GetReport
+    GetReport --> ReportDatabase[(ReportDatabase)]
+    UpserReport -->|subscribe| FileReadyForProcess-Fanout
+    UpserReport -->|subscribe| NewEngineResultQueue-Fanout
+    UpserReport -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
 
 # Design mentalities
