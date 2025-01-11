@@ -4,8 +4,8 @@
     1. Recommended for files bigger than 100 MB
     1. Remember to cleanup in case the multipart does not succeed 
 1. Make files available for engines 
-1. Move files to cold storage after a days time 
-1. Ensure duplicated files are not uploaded 
+1. Move files to cold storage when they are not accessed for a couple of days
+1. Mitigate duplicated files are not uploaded 
 1. Backup the files 
 
 # Observations
@@ -18,7 +18,39 @@
     1. It still is great with good latency, but it does not seem critical. 
     1. If we have a strict rate limit on uploads then latency becomes even less part of the overall time used. 
 
-# Solution
+# How to mitigate re-uploads
+
+1. If the upload endpoint request have a voluntary "sha256-of-uploaded-file"-header. 
+1. And all files that are uploaded are stored as their SHA256 as a file name. 
+1. Then it is a simple lookup to judge if it is already present. 
+1. Then we can forward to the report. 
+
+But what if the user provided the wrong or no SHA256:
+1. Then we have to upload the file under a random low change of coalition name. 
+1. Check the SHA256 of the uploaded file
+1. Check if that file already exists 
+    1. If it does exist then delete the new file. 
+    1. Do not trigger any events
+1. If the file does not exists 
+    1. Then rename the new file
+    1. Publish a file is ready event
+    1. Return the correct SHA256 to the user in the form of a redirect. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Sharding 
