@@ -42,6 +42,48 @@ If there is a good connector integration and the database is able to transform t
     1. Put a service or lambda in front of the document database to do the mapping. 
     1. Use "Elasticsearch Ingest Pipelines": 
 
+## Upsert engine results
+
+Something like: 
+```
+db.collection.updateOne(
+  { "_id": 123 }, // File id 
+  [
+    {
+      $set: {
+        "reports": {
+          $ifNull: ["$reports", []] 
+        }
+      }
+    },
+    {
+      $set: {
+        "reports.0.engines.NAME_OF_ENGINE": { // Because reruns of engines are disabled then we can hardcode to 0
+          result: "ENUM_RESULT" // 
+        }
+      }
+    }
+  ],
+  { upsert: true } 
+);
+```
+
+## Upsert file metadata
+
+Something like: 
+```
+db.collection.updateOne(
+  { "_id": 123 }, // File id 
+  {
+    $set: {
+      "file_metadata.filename": "NAME_OF_FILE",
+      "file_metadata.SHA256": "SHA256"
+    }
+  },
+  { upsert: true }
+);
+```
+
 
 
 
