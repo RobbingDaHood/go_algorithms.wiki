@@ -11,6 +11,9 @@
 # Observations
 
 1. Files are immutable
+1. When going to cold storage then we can compress 
+    1. So hot storage does not need to use time on compressing 
+    1. Cold storage compression can be done when there is resources for it 
 
 # Solution
 
