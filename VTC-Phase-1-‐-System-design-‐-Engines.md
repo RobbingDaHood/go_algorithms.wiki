@@ -52,3 +52,7 @@ There need to be a timeout from:
 1. From result publish until next file is requested. 
 
 There will be different error messages based on what timed out. All timeouts will likely close down the container. 
+
+## Be configurable with environment variables 
+
+## Implemented for the supported OS's. 
