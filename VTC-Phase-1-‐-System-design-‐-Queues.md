@@ -40,3 +40,6 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Danger: If less partitions in the topic than consumers in the consumer group, then the leftover consumers are idle. 
 1. Because each partition is dedicated to one consumer, then the events in the partition is read in order. 
 1. Kafka stores the partition `__consumer_offsets` 
+
+
+## Retry letter and dead letter queues 
