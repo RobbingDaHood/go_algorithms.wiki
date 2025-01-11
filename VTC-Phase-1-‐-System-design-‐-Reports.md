@@ -104,7 +104,7 @@ Motivation: Simpler setup is cheaper to maintain, if there are no costly drawbac
 ## It is likely better to decouple database from the message system 
 
 
-
+## Setup the mongodb instance for write heavy operations 
 
 
 
