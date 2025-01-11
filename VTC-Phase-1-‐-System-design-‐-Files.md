@@ -16,6 +16,7 @@
     1. Cold storage compression can be done when there is resources for it 
 1. If there mainly are uploaded larger files then network latency becomes less important. 
     1. It still is great with good latency, but it does not seem critical. 
+    1. If we have a strict rate limit on uploads then latency becomes even less part of the overall time used. 
 
 # Solution
 
