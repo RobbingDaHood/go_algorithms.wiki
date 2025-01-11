@@ -81,4 +81,4 @@ In non-persistent topics, brokers immediately deliver messages to all connected 
 ```
 https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#non-persistent-topics 
 
-They do have the same configuration options as above. 
+They do have the same configuration options as above, in general. 
