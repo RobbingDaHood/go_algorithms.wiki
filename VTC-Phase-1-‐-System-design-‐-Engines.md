@@ -21,9 +21,12 @@ We need to communicate to the stakeholders what kind of resources the engine wil
 
 Virus total have 72 engines at this moment. Meaning that creating the images our self in collaboration with the stakeholder is viable. 
 
-We could reduce the overhead by making some base docker images available that the stakeholder can extend and send to us. We still need to validate the image is not malicious. If validating a image is malicious is more time consuming than implementing it our self, then that would decide the question. 
+We could reduce the overhead by making some base docker images available that the stakeholder can extend and send to us. We still need to validate the image is not malicious. Maliciousness could be:
+1. Being greedy with resources
+1. Ignoring the timeouts 
+1. Trying to access knowledge outside of the scope of the engine: It should only interact with file download and the two relevant queues. 
 
-Developing an maintaining these base images makes sense no matter what option we choose. 
+If validating a image is malicious is more time consuming than implementing it our self, then that would decide the question. Developing an maintaining these base images makes sense no matter what option we choose. 
 
 # What should the docker base images contain? 
 
