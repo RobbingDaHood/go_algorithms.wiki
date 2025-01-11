@@ -25,6 +25,7 @@
 1. [ ] Engines support Windows, MacOS and Ubuntu. 
 1. [ ] It should be as easy for the "stakeholder" of the engine to implement the engine setup them-self. 
     1. It should not compromise the stability nor security of the system. 
+1. [ ] We only run the newest version of each engine 
 1. [ ] Create a estimate on resources needed to support the engines 
 1. [ ] Create a estimate on expected time between uploading of the file to the report is complete with all engine results 
 1. [ ] Pick technologies that avoid vendor lock-in
