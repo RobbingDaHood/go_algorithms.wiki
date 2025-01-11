@@ -40,11 +40,12 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Danger: If less partitions in the topic than consumers in the consumer group, then the leftover consumers are idle. 
 1. Because each partition is dedicated to one consumer, then the events in the partition is read in order. 
 1. Kafka stores the partition `__consumer_offsets` 
+1. Likely want to set `auto.create.topics.enable` to `false`. 
 
-### 
+### Pulsar
 
 1. Have a "shared subscription" for each engine type: https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#shared 
-1. 
+1. Likely want to configure the "broker" with `allowAutoTopicCreation=false` (It defaults to true) 
 
 ## Retry letter and dead letter queues 
 
