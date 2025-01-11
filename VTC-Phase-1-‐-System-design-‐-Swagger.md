@@ -3,7 +3,7 @@
 ```swagger
 openapi: 3.0.0
 info:
-  title: File Upload API
+  title: API gateway of Virus Total Clone
   version: 1.0.0
 paths:
   /files:
