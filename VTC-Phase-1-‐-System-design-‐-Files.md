@@ -57,8 +57,6 @@ Drawbacks:
 
 In general that seems like very wild card to use: But it could work. 
 
-
-
 ## Else: Need to store file locally to calculate SHA256 then upload 
 
 I were not able to find a better setup. The ideal would have been to find a file storage system that:
@@ -73,8 +71,18 @@ So the process need to be:
 1. Then check if file exists 
 1. etc. 
 
-Drawback is that we need to move the file two times before it is available. 
+Drawback is that we need to move the file two times before it is available. No matter what we likely needed to use CPU time on hashing the file. 
 
+### Service in front of the file storage
+
+1. Need to be efficent
+1. Need to support both single file upload and multipart upload 
+1. Need to SHA256 the file after the upload is done
+1. Need to check if there is a duplicate in MinIO 
+1. Need to upload if there is not and then report a file is ready for processing
+
+Considerations:
+1. Each multipart upload need to go to the same container. 
 
 
 
@@ -92,7 +100,6 @@ Drawback is that we need to move the file two times before it is available.
 
 S
 
-## Service in front of the file storage
 
 ## Cost of renaming a file
 
