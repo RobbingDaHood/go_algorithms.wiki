@@ -20,12 +20,13 @@
 
 # How to mitigate re-uploads
 
+General idea: 
 1. If the upload endpoint request have a voluntary "sha256-of-uploaded-file"-header. 
 1. And all files that are uploaded are stored as their SHA256 as a file name. 
 1. Then it is a simple lookup to judge if it is already present. 
 1. Then we can forward to the report. 
 
-But what if the user provided the wrong or no SHA256:
+But what if the user provided the wrong or no SHA256 (This likely need to be the only way):
 1. Then we have to upload the file under a random name, with low risk of collision. 
 1. Check the SHA256 of the uploaded file
 1. Check if that file already exists 
@@ -33,10 +34,65 @@ But what if the user provided the wrong or no SHA256:
     1. Do not trigger any events
 1. If the file does not exists 
     1. Then rename the new file
+    1. Upload to file system
     1. Publish a file is ready event
     1. Return the correct SHA256 to the user in the form of a redirect. 
 
+## One file storage system claims to prevent uploading duplicates 
 
+https://ipfs.tech/ and it has a cool name "InterPlanetary File System". 
+
+It uses the files SHA-256 as a unique identifier. 
+
+Drawbacks: 
+1. Decentralized distributed file storage: Sounds more complex than it is worth. 
+    1. On the other hand it is distributed by default and that could be an advantage. 
+1. Something about needing to "pin" a file for it to be persisted. 
+
+In general that seems like very wild card to use: But it could work. 
+
+
+
+## Else: Need to store file locally to calculate SHA256 then upload 
+
+I were not able to find a better setup. The ideal would have been to find a file storage system that:
+1. Could give me the SHA256 of a uploaded file under a random name
+1. Rename that file with nearly zero cost 
+
+But I did not find any (other) system that could do any of the two. 
+
+So the process need to be:
+1. Upload from user to a local service 
+1. When done, SHA256 the file
+1. Then check if file exists 
+1. etc. 
+
+Drawback is that we need to move the file two times before it is available. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+S
+
+## Service in front of the file storage
+
+## Cost of renaming a file
+
+In MinIO it is a copy and delete operation. So that is quite expensive. 
+
+## Cannot get SHA256 from MiniIO 
 
 
 
