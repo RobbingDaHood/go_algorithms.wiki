@@ -1,5 +1,3 @@
-
-
 # Observations
 
 1. Engine results are never overwritten. 
@@ -91,14 +89,19 @@ db.files.findOne(
 
 ## Should the document database read directly from the message queue? 
 
-If there is a good connector integration and the database is able to transform the event to a database operation (So that we decouple message schema and database internals): Then it would seem fine as long as the logic in the transformation is not "too complex". 
-
 1. Connectors/Sinks to pulsar: MongoDB and elasticsearch are officially supported with "Pulsar sink connector". 
     1. The connector is defined on the message system side: So it leaks knowledge about specific consumers into the message system. 
-1. Single Message Transforms: The official "pulsar connector" does not support "Single message transformations" (Needed to decouple message schema from database internals)
-    1. Pulsar Functions are an alternative, but that puts the responsibility of transforming the message on pulsar and gives pulsar knowledge about database internals. (Not optimal)
-    1. Put a service or lambda in front of the document database to do the mapping. 
-    1. Use "Elasticsearch Ingest Pipelines": 
+1. Single Message Transforms: To decouple message schema and database internals
+    1. The official "pulsar connector" does not support "Single message transformations" 
+    1. Pulsar Functions are an alternative, but that leaks even more database internals to the message system
+    1. Use "Elasticsearch Ingest Pipelines": Define a "Elasticsearch Ingest Pipelines" to transform the message content to a document, as needed. Then get "Pulsar sink connector" to call the ingest pipeline. 
+        1. Even though it does work, then:
+            1. It does not seem like we need the default indexes of "elasticsearch" on documents. 
+            1. It still leaks database internals to the message system 
+
+## It is likely better to decouple database from the message system 
+
+
 
 
 
