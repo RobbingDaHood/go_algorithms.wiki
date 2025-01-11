@@ -21,7 +21,7 @@ Brainstorming the idea:
 
 Should be trivial to expand the "File is ready for processing"-event with a list of relevant engines. 
 
-Outscoped of phase 1. 
+Out-scoped of phase 1. 
 
 # Reports
 
