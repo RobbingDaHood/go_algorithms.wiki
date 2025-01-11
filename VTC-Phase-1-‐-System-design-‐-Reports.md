@@ -50,7 +50,7 @@ db.files.updateOne(
     {
       $set: {
         "reports.0.engines.NAME_OF_ENGINE": { // Because reruns of engines are disabled then we can hardcode to 0
-          result: "ENUM_RESULT" // 
+          result: "ENUM_RESULT" // There is only planned one message with one result, so it should be safe to upsert engine result
         }
       }
     }
