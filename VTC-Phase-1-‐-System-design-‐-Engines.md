@@ -25,6 +25,8 @@ We could reduce the overhead by making some base docker images available that th
 1. Being greedy with resources
 1. Ignoring the timeouts 
 1. Trying to access knowledge outside of the scope of the engine: It should only interact with file download and the two relevant queues. 
+    1. This is tricky: Because the engine executes a program on a file, so it is trivial to hide some code that only gets executed when a specific file is analyzed. There can be a lot of tooling hidden in the program. 
+    1. Maybe let each engine be analyzed by all the other engines first. 
 
 If validating a image is malicious is more time consuming than implementing it our self, then that would decide the question. Developing an maintaining these base images makes sense no matter what option we choose. 
 
