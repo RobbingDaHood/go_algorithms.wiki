@@ -31,3 +31,12 @@ And in phase one there is only one report pr. file: But we want to make it possi
 
 # Nosql/document based database seems to be optimal choice 
 
+## Should the document database read directly from the message queue? 
+
+If there is a good connector integration and the database is able to transform the event to a database operation (So that we decouple message schema and database internals): Then it would seem fine as long as the logic in the transformation is not "too complex". 
+
+
+
+
+
+
