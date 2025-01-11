@@ -26,7 +26,7 @@
 1. Then we can forward to the report. 
 
 But what if the user provided the wrong or no SHA256:
-1. Then we have to upload the file under a random low change of coalition name. 
+1. Then we have to upload the file under a random name, with low risk of collision. 
 1. Check the SHA256 of the uploaded file
 1. Check if that file already exists 
     1. If it does exist then delete the new file. 
