@@ -42,8 +42,9 @@ Suggestion:
 ## Caching 
  
 1. `GET /report/{id}`:
-    1. Cache http status code 200 responses respecting `proxy_ignore_headers Cache-Control Expires`
+    1. Cache http status code 200 responses respecting `Cache-Control: max-age=3600` and `Expires: Wed, 11 Jan 2025 12:00:00 GMT`
         1. The report will change a lot during the first minutes of creation, because it keeps getting engine results. After all engine results are received then it would be immutable. 
+        1. This seems to be the default setting of NGINX. 
     1. Cache 404 for 1 minute
     1. `add_header X-Cache-Status` just as a nice to have for the clients.
     1. Max size: Hard to come with a good estimate but lets start with a couple of GBs or whatever we can spare. 
