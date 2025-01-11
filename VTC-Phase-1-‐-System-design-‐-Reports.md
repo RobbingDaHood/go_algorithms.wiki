@@ -17,6 +17,8 @@ The use of `Cache-Control` and `Expires` can increase the chance that caches are
 
 # Eventual consistency is acceptable 
 
+TBD
+
 # Aggregations and complex queries are out scoped 
 
 We will just make lookups based on keys. 
@@ -120,5 +122,5 @@ Examples could be:
 
 ## Setup the mongodb instance for write heavy operations 
 
-
+TBD
 
