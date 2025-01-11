@@ -22,6 +22,9 @@
 1. [ ] Report subscribe to engine results and presents the result in the report: at minimum the following fields pr. result:
     1. Engine name
     1. Engine result
+1. [ ] Engines support Windows, MacOS and Ubuntu. 
+1. [ ] It should be as easy for the "stakeholder" of the engine to implement the engine setup them-self. 
+    1. It should not compromise the stability nor security of the system. 
 1. [ ] Create a estimate on resources needed to support the engines 
 1. [ ] Create a estimate on expected time between uploading of the file to the report is complete with all engine results 
 1. [ ] Pick technologies that avoid vendor lock-in
