@@ -41,5 +41,22 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Because each partition is dedicated to one consumer, then the events in the partition is read in order. 
 1. Kafka stores the partition `__consumer_offsets` 
 
+### 
+
+1. Have a "shared subscription" for each engine type: https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#shared 
+1. 
 
 ## Retry letter and dead letter queues 
+
+
+## Relax persisting of the queues? 
+
+## Kafka
+
+## Pulsar 
+
+```
+In non-persistent topics, brokers immediately deliver messages to all connected subscribers without persisting them in [BookKeeper](https://pulsar.apache.org/docs/4.0.x/concepts-architecture-overview/#persistent-storage). If a subscriber is disconnected, the broker will not be able to deliver those in-transit messages, and subscribers will never be able to receive those messages again. Eliminating the persistent storage step makes messaging on non-persistent topics slightly faster than on persistent topics in some cases, but with the caveat that some core benefits of Pulsar are lost.
+```
+https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#non-persistent-topics 
+
