@@ -18,6 +18,12 @@
     1. It still is great with good latency, but it does not seem critical. 
     1. If we have a strict rate limit on uploads then latency becomes even less part of the overall time used. 
 
+# Advantage of using SHA256 as a key
+
+It is best practice for files. 
+
+It allows anyone to check if the key is already uploaded and get results instantly. 
+
 # How to mitigate re-uploads
 
 General idea: 
