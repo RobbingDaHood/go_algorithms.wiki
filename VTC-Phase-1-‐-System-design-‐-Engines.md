@@ -56,3 +56,7 @@ There will be different error messages based on what timed out. All timeouts wil
 ## Be configurable with environment variables 
 
 ## Implemented for the supported OS's. 
+
+The above requirements can be implemented in whatever language or setup best fits the OS. 
+
+We could consider implementing some of the requirements in os agnostic technologies to reduce cost.
