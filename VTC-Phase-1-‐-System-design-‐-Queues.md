@@ -71,12 +71,14 @@ Several configurations can be tuned
 
 ### Broker Level Configuration
 
-
+1. `replica.lag.time.max.ms`, `log.flush.interval.messages` and `log.flush.interval.ms`: Experimentation is needed.  
 
 ## Pulsar 
 
+Generally just warns against this as they judge it is seldom cost beneficial. 
 ```
 In non-persistent topics, brokers immediately deliver messages to all connected subscribers without persisting them in [BookKeeper](https://pulsar.apache.org/docs/4.0.x/concepts-architecture-overview/#persistent-storage). If a subscriber is disconnected, the broker will not be able to deliver those in-transit messages, and subscribers will never be able to receive those messages again. Eliminating the persistent storage step makes messaging on non-persistent topics slightly faster than on persistent topics in some cases, but with the caveat that some core benefits of Pulsar are lost.
 ```
 https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#non-persistent-topics 
 
+They do have the same configuration options as above. 
