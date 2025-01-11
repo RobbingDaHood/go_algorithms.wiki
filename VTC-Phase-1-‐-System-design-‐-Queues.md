@@ -47,12 +47,29 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Have a "shared subscription" for each engine type: https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#shared 
 1. Likely want to configure the "broker" with `allowAutoTopicCreation=false` (It defaults to true) 
 
-## Retry letter and dead letter queues 
-
+## Remember: Retry letter and dead letter queues 
 
 ## Relax persisting of the queues? 
 
 ## Kafka
+
+Several configurations can be tuned 
+### Topic level configuration
+1. Replication Factor: Could experiment with a lower replication factor. 
+1. `log.retention.hours`: We expect the messages to be handled within seconds, so having an hours time is likely fine. 
+    1. Especially if we can change it live on a running topic: So in case of errors we could increase the limit. 
+1. `unclean.leader.election.enable=true`: This seems a bit to aggressive one a busy queue like ours. 
+
+### Producer level configuration
+1. `acks=1`: The leader acknowledges the message once it is written to its local log. This is faster than waiting for all replicas.
+    1. Could be interesting to experiment with. Default is `acks=all`
+1. `batch.size` and `linger.ms`: 
+    1. Could be an advantage on the `FileReadyForProcessQueue` where the File server can batch messages: Because it persists files in parallel.  
+    1. Unlikely an advantage for `NewEngineResultQueue`: Because the engine likely analyse files in serial and maybe only analyse one file pr. container. 
+
+### Broker Level Configuration
+
+
 
 ## Pulsar 
 
