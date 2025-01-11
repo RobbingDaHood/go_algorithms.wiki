@@ -24,3 +24,19 @@ If the primary concern is high scalability then "Apache Kafka" and "Apache Pulsa
 "Apache pulsar" is the new kid on the block while "Apache Kafka" is established and more mature. 
 
 
+## Minio: Bucket notifications
+
+1. Kafka: https://min.io/docs/minio/linux/administration/monitoring/publish-events-to-kafka.html
+1. Not on Pulsar. 
+    1. Supported message systems: https://min.io/docs/minio/linux/administration/monitoring/bucket-notifications.html 
+
+## Support: fan-out with single-consumer per service
+
+### Kafka
+
+https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
+
+1. Define partitions of the topic, define consumer groups (by group ids). 
+1. Danger: If less partitions in the topic than consumers in the consumer group, then the leftover consumers are idle. 
+1. Because each partition is dedicated to one consumer, then the events in the partition is read in order. 
+1. Kafka stores the partition `__consumer_offsets` 
