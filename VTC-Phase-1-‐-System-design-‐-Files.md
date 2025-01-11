@@ -14,6 +14,8 @@
 1. When going to cold storage then we can compress 
     1. So hot storage does not need to use time on compressing 
     1. Cold storage compression can be done when there is resources for it 
+1. If there mainly are uploaded larger files then network latency becomes less important. 
+    1. It still is great with good latency, but it does not seem critical. 
 
 # Solution
 
