@@ -83,79 +83,11 @@ Drawback is that we need to move the file two times before it is available. No m
 
 Considerations:
 1. Each multipart upload need to go to the same container. 
+1. Hashing is very CPU intensive 
+
+Try to find a language and/or software that easily can handle multipart uploads. Hashing the file can be done from command line when file is uploaded. Uploading the file to MiniIO could require doing it in multipart again. 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-S
-
-
-## Cost of renaming a file
-
-In MinIO it is a copy and delete operation. So that is quite expensive. 
-
-## Cannot get SHA256 from MiniIO 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Sharding 
-
-Bucket based distribution: Easy to implement if we go by date: https://github.com/RobbingDaHood/go_algorithms/wiki/VTC-Phase-1-%E2%80%90-System-design-%E2%80%90-Sharding
-
-This would require having a external mapping from hash of the file to the "full path of the file", for lookup. 
-
-That also ensures that we do not upload the same files twice 
-
-## Avoid uploading similar files 
-
-We need to store the hash of the file and then make a lookup when trying to upload a new file. 
-
-## What is the performance of the lookup table? 
-
-TBD 
-
-It does need to contain all hashes ever uploaded. 
-
-Alternatively we could consider it a cache that should prevent popular files from being uploaded. 
-
-## What hashing function to use? 
-
-What are the risk of collision? 
-
-We are uploading a lot of file. 
-
-## Avoid a report backend service in front of the file system
-
-1. Expose a `GET /report?fileId=X` on report api. 
-    1. Benefit: The file api just returns a file id and has no coupling to report
-    1. Drawback: Report api need to support lookups on reports based on file id. 
-    1. Future: There could be multiple reports on the same file, so it would need to return a list sorted by date
-
-How to make a quick lookup in the already uploaded table before initializing a upload? Without using a backend service?
 
 ## Alternatives
 
@@ -167,7 +99,12 @@ I will just go with MiniIO for now.
 
 # Performance
 
-Can MiniIO hand the load? 
+If the upload is around 500 TB pr. day then that is which is approximately 5.8 Gbps sustained throughput. 
+
+Seems like it would not be the bottleneck: 
+1. https://resources.min.io/c/minio-throughput-benchmark-on-hard-disk-drives-16-nodes?x=P9k0ng&lx=exvNTw
+1. https://resources.min.io/c/high-performance-splunk-smart-store-using-intel?x=P9k0ng&lx=exvNTw
+
 
 # Setup notes 
 
