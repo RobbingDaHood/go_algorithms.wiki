@@ -46,7 +46,7 @@ If there is a good connector integration and the database is able to transform t
 
 Something like: 
 ```
-db.collection.updateOne(
+db.files.updateOne(
   { "_id": 123 }, // File id 
   [
     {
@@ -72,7 +72,7 @@ db.collection.updateOne(
 
 Something like: 
 ```
-db.collection.updateOne(
+db.files.updateOne(
   { "_id": 123 }, // File id 
   {
     $set: {
@@ -84,6 +84,19 @@ db.collection.updateOne(
 );
 ```
 
+## Get file 
+
+```
+db.files.findOne({ "_id": X });
+``` 
+
+The file contains the metadata and that seems to be needed in the frontend, but in the case that a single reports data is sufficient then something like this is fine: 
+```
+db.files.findOne(
+  { "_id": X },
+  { "reports.1": 1 }
+);
+``` 
 
 
 
