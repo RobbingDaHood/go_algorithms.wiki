@@ -53,7 +53,7 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 
 ## Relax persisting of the queues? 
 
-## Kafka
+### Kafka
 
 Several configurations can be tuned 
 ### Topic level configuration
@@ -62,18 +62,18 @@ Several configurations can be tuned
     1. Especially if we can change it live on a running topic: So in case of errors we could increase the limit. 
 1. `unclean.leader.election.enable=true`: This seems a bit to aggressive one a busy queue like ours. 
 
-### Producer level configuration
+#### Producer level configuration
 1. `acks=1`: The leader acknowledges the message once it is written to its local log. This is faster than waiting for all replicas.
     1. Could be interesting to experiment with. Default is `acks=all`
 1. `batch.size` and `linger.ms`: 
     1. Could be an advantage on the `FileReadyForProcessQueue` where the File server can batch messages: Because it persists files in parallel.  
     1. Unlikely an advantage for `NewEngineResultQueue`: Because the engine likely analyse files in serial and maybe only analyse one file pr. container. 
 
-### Broker Level Configuration
+#### Broker Level Configuration
 
 1. `replica.lag.time.max.ms`, `log.flush.interval.messages` and `log.flush.interval.ms`: Experimentation is needed.  
 
-## Pulsar 
+### Pulsar 
 
 Generally just warns against this as they judge it is seldom cost beneficial. 
 ```
@@ -82,3 +82,20 @@ In non-persistent topics, brokers immediately deliver messages to all connected 
 https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#non-persistent-topics 
 
 They do have the same configuration options as above, in general. 
+
+## Performance 
+
+1. https://streamnative.io/blog/apache-pulsar-vs-apache-kafka-2022-benchmark 
+    1. Negative: Default configs 
+    1. Kafka 3.0.0, 3 years old (newest version is 3.9.0 )
+    1. Pulsar 2.9.1, 2 years old (Newest version is 4.0: [Interesting enough there is no version 2.9.1](https://github.com/apache/pulsar/releases?page=5)) 
+    1. Negative: Comparing old versions and with a years advantage to pulsar. 
+    1. It did declare pulsar as the winner. 
+    1. Configurations seemed comparable. 
+    1. It did declare pulsar as the winner. 
+1. https://www.confluent.io/blog/kafka-fastest-messaging-system/
+    1. Advanced non default configuration: It is a bit harder to analyse, but seems more fair. 
+    1. Negative: Is 4 years old (But at least they compared the newest version of the time of release, both being version 2.6)
+    1. Kafka is the winner with both better throughput and latency. 
+
+None of the options have bad performance. 
