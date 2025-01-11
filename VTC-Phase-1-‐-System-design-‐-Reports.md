@@ -103,6 +103,20 @@ Motivation: Simpler setup is cheaper to maintain, if there are no costly drawbac
 
 ## It is likely better to decouple database from the message system 
 
+The operation is very simple:
+1. Read message 
+1. Transform message to mongodb query as above
+1. Call mongodb 
+1. The message and request sizes are very small 
+
+This can be satisfied by many kinds of cloud agnostic solutions: So pick one that:
+1. Has a good spinup time
+1. Have a great throughput 
+1. Clearly communicates how simple this setup is 
+
+Examples could be:
+1. Lambdas 
+1. A simple standalone service
 
 ## Setup the mongodb instance for write heavy operations 
 
