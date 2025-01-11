@@ -37,7 +37,9 @@ If the primary concern is high scalability then "Apache Kafka" and "Apache Pulsa
 https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 
 1. Define partitions of the topic, define consumer groups (by group ids). 
-1. Danger: If less partitions in the topic than consumers in the consumer group, then the leftover consumers are idle. 
+1. Danger: If less partitions in the topic than consumers in the consumer group, then the leftover consumers are idle.
+    1. It seems expensive to change number of partitions: https://stackoverflow.com/questions/33677871/is-it-possible-to-add-partitions-to-an-existing-topic-in-kafka-0-8-2
+    1. Mitigation: The inactive consumers could be considered fallback consumers. 
 1. Because each partition is dedicated to one consumer, then the events in the partition is read in order. 
 1. Kafka stores the partition `__consumer_offsets` 
 1. Likely want to set `auto.create.topics.enable` to `false`. 
