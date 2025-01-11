@@ -7,7 +7,7 @@
 
 # Add file and sessions ids to as many logs as possible 
 
-# Prometheus, Grafana and Kibana? 
+# Prometheus, Grafana and Kibana 
 
 
 # Notes about alerts
