@@ -17,12 +17,11 @@ All the engines can push events on the queue. At least one instance of the Repor
 
 # Alternatives 
 
-If the primary concern is high scalability then "Apache Kafka" and "Apache Pulsar" gets the highest recommendations. 
+I compared "Apache Kafka" and "Apache Pulsar" because they are open source and is considered the best options for highly salable systems. 
 
-"FIND SOME DATA"
+I am leaning towards "Apache Pulsar" because it has at least one feature that we could find useful (that Kafka does not support as well) and in general seems to be more feature rich. "Apache Kafka" has a rich eco system: But as far as I am aware there is no extention that we need in this use case. 
 
-"Apache pulsar" is the new kid on the block while "Apache Kafka" is established and more mature. 
-
+They both have great performance. 
 
 ## Minio: Bucket notifications
 
@@ -99,3 +98,10 @@ They do have the same configuration options as above, in general.
     1. Kafka is the winner with both better throughput and latency. 
 
 None of the options have bad performance. 
+
+## Community 
+
+1. https://github.com/apache/kafka/graphs/contributors
+1. https://github.com/apache/pulsar/graphs/contributors
+
+Based on this it seems to slow down a bit for Pulsar. 
