@@ -5,7 +5,7 @@
 1. Mongodb 
 1. NGINX 
 
-# Promethues, grafana and Kibana? 
+# Prometheus, Grafana and Kibana? 
 
 
 # Notes about alerts
