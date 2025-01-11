@@ -5,6 +5,8 @@
 1. Mongodb 
 1. NGINX 
 
+# Add file and sessions ids to as many logs as possible 
+
 # Prometheus, Grafana and Kibana? 
 
 
