@@ -35,6 +35,14 @@ And in phase one there is only one report pr. file: But we want to make it possi
 
 If there is a good connector integration and the database is able to transform the event to a database operation (So that we decouple message schema and database internals): Then it would seem fine as long as the logic in the transformation is not "too complex". 
 
+1. Connectors/Sinks to pulsar: MongoDB and elasticsearch are officially supported with "Pulsar sink connector". 
+    1. The connector is defined on the message system side: So it leaks knowledge about specific consumers into the message system. 
+1. Single Message Transforms: The official "pulsar connector" does not support "Single message transformations" (Needed to decouple message schema from database internals)
+    1. Pulsar Functions are an alternative, but that puts the responsibility of transforming the message on pulsar and gives pulsar knowledge about database internals. (Not optimal)
+    1. Put a service or lambda in front of the document database to do the mapping. 
+    1. Use "Elasticsearch Ingest Pipelines": 
+
+
 
 
 
