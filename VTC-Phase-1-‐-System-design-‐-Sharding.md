@@ -57,6 +57,13 @@ I did not find any best practice on size of shards in bytes. ChatGPT stated that
         1. `500 * 365 / 16^5 = 0.174` 
 1. So likely 5 is likely a bit safer than 4. 
 
+## If we expand the length
+Then the old cluster would grow stale, because their sharding keys are not relevant anymore. If this becomes an issue then we could slowly migrate from them to the new shards. There will be 16 times more shards to pick from. 
+
+## Maybe user binary instead of hexidecimal
+
+Maybe we should just use the bit representation of the hash, because increasing the shard number with a factor of 16 could be to big a jump. With binary it would be just a factor of two. 
+
 ## Related to this is replica sets 
 
 After initial setup there will be quite few writes comapared to reads. So there will be a benefit in a Primary/Secondary node setup. 
