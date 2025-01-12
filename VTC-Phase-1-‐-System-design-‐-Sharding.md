@@ -15,4 +15,14 @@ Even if we do not do this, then there is still very little coupling between file
 
 # Sharding file storage 
 
+## Is MinIO's Distributed Mode sufficient? 
+
+The idea being that if we put every file in one bucket, then maybe MinIOs 
+
+## Bucket sharding 
+
+If we pick a subset of the SHA256 of the file then we should ensure a even distribution and we are able to identify the bucket solely using the id/sha of the file. 
+
+If there is cold and hot storage, then it could be an advantage to move full buckets to cold storage: But sharding on the ID would not allow that. If we then shard based on time of upload, then we cannot find the shard solely from the id of the file: But need to rely on metadata on the file. Which is possible, but a risk. 
+
 # Sharding report storage 
