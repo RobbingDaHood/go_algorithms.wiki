@@ -7,6 +7,7 @@ graph TD
     FileAPI[File Server] --> FileColdStorage[(Cold storage)]
     FileAPI[File Server] --> FileHotStorage[(Hot storage)]
     FileAPI[File Server] -->|publish| FileReadyForProcess-Fanout
+    Engine1,2,..X -->|read file| FileAPI[File Server]
 ``` 
 
 ```mermaid
