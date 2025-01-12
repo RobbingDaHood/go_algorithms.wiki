@@ -6,7 +6,7 @@ Use `SHA256` for unique id of the file and use the same for the report id.
 
 The id is just a running integer. 
 
-# Single part upload and gets
+# Swagger
 
 Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a better experience
 
