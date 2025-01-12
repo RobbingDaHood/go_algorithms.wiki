@@ -30,3 +30,33 @@ If we pick a subset of the SHA256 of the file then we should ensure a even distr
 If there is cold and hot storage, then it could be an advantage to move full buckets to cold storage: But sharding on the ID would not allow that. If we then shard based on time of upload, then we cannot find the shard solely from the id of the file: But need to rely on metadata on the file. Which is possible, but a risk. 
 
 # Sharding report storage 
+
+1. There are no indication that age will change load on different reports. 
+1. It does not seem like we will have any range queries on the files/reports. (At least not in phase 1)
+
+So here we can pick a subset of the SHA256/ID of the file. 
+
+Can use something like: 
+```
+sh.shardCollection("myDatabase.newCollection", { hashSubsetKey: 1 });
+``` 
+
+If we put the subset of the hash in a separate key on the documents, then we can live change the subset and documents will be distributed in the new shards. 
+
+## Good starting point 
+
+I did not find any best practice on size of shards in bytes. ChatGPT stated that 100 GB to several TB were a good rule of thumb, but I could not find or get it to give me a resource confirming this. I can still leave it as a unknown and have a formular for how long the subset of the SHA256 should be. 
+
+1. If we define the length as the length in hexidecimal representation of the SHA, then is the length is X then I will get: 16^X shards. 
+1. If we expect 500 TB pr. day on average
+1. If we want shards for a years time 
+1. If each shard at maximum should get to 1 TB
+1. Then we would use a subset of length:  `500 * 365 / 16^X = 1 => log(500 * 365) / log(16) = 4.369` 
+    1. Sanity check: 
+        1. `500 * 365 / 16^4 = 2.784` 
+        1. `500 * 365 / 16^5 = 0.174` 
+1. So likely 5 is likely a bit safer than 4. 
+
+## Related to this is replica sets 
+
+After initial setup there will be quite few writes comapared to reads. So there will be a benefit in a Primary/Secondary node setup. 
