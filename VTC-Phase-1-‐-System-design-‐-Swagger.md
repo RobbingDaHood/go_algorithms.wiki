@@ -258,11 +258,3 @@ components:
         - name
 ```
 
-# Multipart upload
-
-We will implement the three part setup of the MinIO (AWS S3) multipart upload api:
-1. Initialize: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html#API_CreateMultipartUpload_Examples 
-1. Upload part: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html#API_UploadPart_Examples
-1. Complete: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html#API_CompleteMultipartUpload_Examples
-
-We will be critical about only defining the subset that we need for our purpose. 
