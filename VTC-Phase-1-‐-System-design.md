@@ -1,5 +1,7 @@
 # General overview
 
+## Alternative 1: Simple design
+
 ```mermaid
 graph TD
     ApiGaveway --> FileAPI
@@ -26,7 +28,7 @@ graph TD
     UpserReportService -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
 
-# Alternative: Reduce moving big files
+## Alternative 2: Reduce moving big files
 
 Keep the reporting setup as is, but change the file/engine setup.
 
