@@ -62,3 +62,7 @@ There will be different error messages based on what timed out. All timeouts wil
 The above requirements can be implemented in whatever language or setup best fits the OS. 
 
 We could consider implementing some of the requirements in os agnostic technologies to reduce cost.
+
+## For engines with very small functions to execute 
+
+Then it could be good to implement a super lightweight base image for this purpose. Instead of spinning up a full OS. 
