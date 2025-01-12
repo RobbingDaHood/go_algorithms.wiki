@@ -69,6 +69,7 @@ Considerations:
     1. Is much more complex
     1. Uses more resources
     1. Is much longer living
+1. If the file server container crashes or is stopped then no further engines will run. 
 
 # Design mentalities
 
