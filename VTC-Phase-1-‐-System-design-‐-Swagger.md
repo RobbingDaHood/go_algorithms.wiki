@@ -8,6 +8,8 @@ The id is just a running integer.
 
 # Single part upload and gets
 
+Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a better experience
+
 ```swagger
 openapi: 3.0.0
 info:
@@ -78,6 +80,166 @@ paths:
                     description: The content or URL to the generated report.
         '404':
           description: Report or file not found.
+
+  /{bucketName}/{objectKey}?uploads:
+    post:
+      summary: Initiate Multipart Upload
+      description: Initiates a multipart upload and returns an upload ID.
+      parameters:
+        - name: bucketName
+          in: path
+          required: true
+          description: Name of the bucket.
+          schema:
+            type: string
+        - name: objectKey
+          in: path
+          required: true
+          description: Object key for the file being uploaded.
+          schema:
+            type: string
+      responses:
+        200:
+          description: Multipart upload initiated successfully.
+          content:
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  UploadId:
+                    type: string
+                    description: Unique identifier for the multipart upload.
+                  Bucket:
+                    type: string
+                    description: Name of the bucket.
+                  Key:
+                    type: string
+                    description: Object key for the upload.
+  /{bucketName}/{objectKey}:
+    put:
+      summary: Upload Part
+      description: Uploads a part of a file for the specified multipart upload.
+      parameters:
+        - name: bucketName
+          in: path
+          required: true
+          description: Name of the bucket.
+          schema:
+            type: string
+        - name: objectKey
+          in: path
+          required: true
+          description: Object key for the file being uploaded.
+          schema:
+            type: string
+        - name: partNumber
+          in: query
+          required: true
+          description: Part number for this upload (1-based index).
+          schema:
+            type: integer
+        - name: uploadId
+          in: query
+          required: true
+          description: Upload ID of the multipart upload.
+          schema:
+            type: string
+      requestBody:
+        description: The binary content of the file part being uploaded.
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        200:
+          description: Part uploaded successfully.
+          headers:
+            ETag:
+              description: The ETag for the uploaded part.
+              schema:
+                type: string
+  /{bucketName}/{objectKey}?uploadId={uploadId}:
+    post:
+      summary: Complete Multipart Upload
+      description: Completes a multipart upload by assembling uploaded parts.
+      parameters:
+        - name: bucketName
+          in: path
+          required: true
+          description: Name of the bucket.
+          schema:
+            type: string
+        - name: objectKey
+          in: path
+          required: true
+          description: Object key for the file being uploaded.
+          schema:
+            type: string
+        - name: uploadId
+          in: query
+          required: true
+          description: Upload ID of the multipart upload.
+          schema:
+            type: string
+      requestBody:
+        description: List of parts to be combined for the final file.
+        required: true
+        content:
+          application/xml:
+            schema:
+              type: object
+              properties:
+                Part:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      PartNumber:
+                        type: integer
+                        description: Part number of the uploaded part.
+                      ETag:
+                        type: string
+                        description: ETag of the uploaded part.
+      responses:
+        200:
+          description: Multipart upload completed successfully.
+          content:
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  Location:
+                    type: string
+                    description: The URI of the newly created object.
+                  Bucket:
+                    type: string
+                    description: Name of the bucket.
+                  Key:
+                    type: string
+                    description: Object key for the uploaded file.
+                  ETag:
+                    type: string
+                    description: ETag of the complete object.
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        Code:
+          type: string
+          description: Error code.
+        Message:
+          type: string
+          description: Error message.
+        Resource:
+          type: string
+          description: The resource associated with the error.
+        RequestId:
+          type: string
+          description: ID of the request.
 ```
 
 # Multipart upload
