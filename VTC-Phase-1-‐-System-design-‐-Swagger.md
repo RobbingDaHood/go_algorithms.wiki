@@ -201,23 +201,68 @@ paths:
       responses:
         '200':
           description: Report retrieved successfully.
+          headers:
+            Cache-Control:
+              description: Controls caching of the response. After initial file upload this body is immutable. 
+              required: true
+              schema:
+                type: string
+                example: "no-store"
+            Expires:
+              description: See Cache-Control header description. 
+              required: true
+              schema:
+                type: string
+                format: date-time
+                example: "2025-01-01T00:00:00Z"
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  id:
-                    type: string
-                    description: The ID of the file.
-                  reports:
-                    type: array
-                    description: An array of results.
-                    items:
-                      $ref: '#/components/schemas/Report'
-                  metadata:
-                    $ref: '#/components/schemas/FileMetadata'
+                $ref: '#/components/schemas/FileMetadata'
         '404':
           description: Report or file not found.
+
+  /files/{file_id}/reports:
+    get:
+      summary: Fetch reports for a specific file
+      description: "Fetch the reports automatically generated when a file is uploaded."
+      operationId: getReports
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          description: "The ID of the uploaded file."
+          schema:
+            type: string
+        - name: get_newest_report
+          in: query
+          required: false
+          description: "Return only the newest report."
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Report retrieved successfully.
+          headers:
+            Cache-Control:
+              description: Controls caching of the response. 
+              required: true
+              schema:
+                type: string
+                example: "no-store"
+            Expires:
+              description: See Cache-Control header description. 
+              required: true
+              schema:
+                type: string
+                format: date-time
+                example: "2025-01-01T00:00:00Z"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reports'
+        '404':
+          description: File not found.
 
   /files/{file_id}/reports/{report_id}:
     get:
@@ -343,6 +388,20 @@ components:
         - SHA256
         - size
         - name
+
+    Reports:
+      type: array
+      description: The report contains a field for each engine. Prefixed "engine_" and followed by the id of the engine. 
+      items:
+        type: object
+        description: Metadata on the file
+        properties:
+          id:
+            type: string
+            description: Id of report.
+        required:
+          - id
+
 
 ```
 
