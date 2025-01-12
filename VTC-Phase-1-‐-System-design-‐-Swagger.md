@@ -1,5 +1,9 @@
-
 Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a better experience
+
+Missing:
+1. Better errors and document common ones. 
+1. More headers, like session headers etc. 
+1. Document limitations for upload based on rate limit. 
 
 ```swagger
 openapi: 3.0.3
