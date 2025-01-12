@@ -10,6 +10,35 @@ Even the best case is a bit bad, because we could likely make a subscription for
 
 By enforcing a ratelimit pr. IP we both ensures the companies does not feel threatened and ensures a lighter load on our system. 
 
+# Real life case
+
+Top users: https://www.virustotal.com/gui/top-users
+
+## Number one: https://www.virustotal.com/gui/user/jameswt
+
+1. He checks at least 1 URL pr day.
+1. The last week he averaged around 5 pr. day. 
+1. He uploads around one file every second day
+1. Averaging around 500 KB 
+
+## Number two: https://www.virustotal.com/gui/user/SOVDWAER_GmbH
+
+1. Once pr. year
+1. Averaging 500 KB 
+
+## Number three: https://www.virustotal.com/gui/user/AbuseVirus
+
+1. Files three times pr month average. 
+1. Averaging 40 KB 
+
+# Data on the site 
+
+https://www.virustotal.com/getstarted/
+
+![image](https://github.com/user-attachments/assets/9040e442-0b97-43e8-b85a-37fe56b8bc40)
+
+It is not clear if analyzed pr. day is also uploaded. 
+
 # Other possible cases
 
 ## Best case
@@ -21,6 +50,11 @@ By enforcing a ratelimit pr. IP we both ensures the companies does not feel thre
 
 1. 10% of daily users upload files average size of 100 MB 
     1. Average throughput 100.000 * 500 MB = 100 TB / day
+
+## Real life case: Based on the numbers from the home page: 
+
+1. One million uploads pr. day averaging 500 KB 
+    1. 100.000.000 * 500 MB = 500 GB / day
 
 ## Spikes 
 
