@@ -37,7 +37,7 @@ The general idea is:
     1. The engine dockers does not anything about where they are executed. 
 
 So the file and engine setup would look something like this:
-```
+```mermaid
 graph TD
     ApiGaveway --> FileAPI
     subgraph File Server Container
