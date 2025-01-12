@@ -44,6 +44,39 @@ paths:
                   ErrorCode:
                     type: string
                     description: "Unique code for the error."
+  /multipart-files/{upload_id}/parts/{part_id}:
+    put:
+      summary: Uploads a part of a multipart upload
+      description: "Uploads a part of a multipart upload"
+      operationId: uploadMultipart
+      parameters:
+        - name: upload_id
+          in: path
+          required: true
+          description: "The id of the multipart upload process. Used when uploading a part."
+          schema:
+            type: string
+        - name: part_id
+          in: path
+          required: true
+          description: "The id of the multipart upload process. Used when uploading a part."
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "File part uploaded successfully."
+        '400':
+          description: "Bad request, invalid file upload or missing data." 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ErrorMessage:
+                    type: string
+                  ErrorCode:
+                    type: string
+                    description: "Unique code for the error."
   /multipart-files/{upload_id}:
     post:
       summary: Completes the multipart upload
@@ -82,27 +115,20 @@ paths:
                   ErrorCode:
                     type: string
                     description: "Unique code for the error."
-  /multipart-files/{upload_id}/parts/{part_id}:
-    put:
-      summary: Uploads a part of a multipart upload
-      description: "Uploads a part of a multipart upload"
-      operationId: uploadMultipart
+    delete:
+      summary: Aborts the multipart upload
+      description: "Aborts the multipart upload."
+      operationId: abortMultipartUpload
       parameters:
         - name: upload_id
           in: path
           required: true
-          description: "The id of the multipart upload process. Used when uploading a part."
+          description: "The id of the multipart upload to abort."
           schema:
             type: string
-        - name: part_id
-          in: path
-          required: true
-          description: "The id of the multipart upload process. Used when uploading a part."
-          schema:
-            type: integer
       responses:
         '200':
-          description: "File part uploaded successfully."
+          description: "Multipart uploade aborted."
         '400':
           description: "Bad request, invalid file upload or missing data." 
           content:
@@ -317,5 +343,6 @@ components:
         - SHA256
         - size
         - name
+
 ```
 
