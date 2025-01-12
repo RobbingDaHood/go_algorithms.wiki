@@ -188,8 +188,8 @@ paths:
 
   /files/{file_id}:
     get:
-      summary: Fetch all reports for a specific file
-      description: "Fetch all the data we have on the file."
+      summary: Fetch metadata for a specific file
+      description: "Fetch all the meta data we have on the file."
       operationId: getFile
       parameters:
         - name: file_id
