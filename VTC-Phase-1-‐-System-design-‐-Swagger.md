@@ -1,12 +1,3 @@
-# Keys 
-
-Use `SHA256` for unique id of the file and use the same for the report id. 
-
-`GET /files/{SHA256}/reports/{id_of_report}` 
-
-The id is just a running integer. 
-
-# Swagger
 
 Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a better experience
 
