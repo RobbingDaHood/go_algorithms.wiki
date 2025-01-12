@@ -63,20 +63,14 @@ graph TD
     EngineX-->|publish| NewEngineResultQueue-Fanout
 ```
 
+Considerations:
+1. The file server: 
+    1. responsibility is now much greater
+    1. Is much more complex
+    1. Uses more resources
+    1. Is much longer living
 
 # Design mentalities
-
-## Minimalistic approach 
-
-Example: 
-1. If the file storage system allows a rest interface 
-1. If the file storage system can publish events
-1. If we have a API gateway where we can define access from the outside
-1. Do we then need a service in front of the file storage system? 
-
-If we do not have the service: Then there is one less part of the system to maintain and develop. 
-
-We can still in the future add a service in front of the file storage system if needed. We can limit the access to the file storage system from internal sources through the loadbalancer in front of the file storage system. 
 
 # Keys 
 
