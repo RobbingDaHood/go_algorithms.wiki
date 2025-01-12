@@ -43,6 +43,9 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Kafka stores the partition `__consumer_offsets` 
 1. Likely want to set `auto.create.topics.enable` to `false`. 
 
+![image](https://github.com/user-attachments/assets/46612824-0051-45e4-aa17-c521d05b8000)
+
+
 ### Pulsar
 
 1. Have a "shared subscription" for each engine type: https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#shared 
