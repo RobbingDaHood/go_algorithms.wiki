@@ -1,3 +1,8 @@
-One in front of each of:
-1. `GET /report/{id}`: 
-1. `POST /file`: 
+
+
+
+## I need a sticky session in case of multipart uploads 
+
+## Else it is just standard best practice 
+
+TBD 
