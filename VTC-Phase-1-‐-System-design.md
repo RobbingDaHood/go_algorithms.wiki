@@ -25,6 +25,44 @@ graph TD
     UpserReportService -->|Archives Files| ReportDatabase[(ReportDatabase)]
 ``` 
 
+# Alternative: Reduce moving big files
+
+Keep the reporting setup as is, but change the file/engine setup.
+
+The general idea is: 
+1. We need to load the file into memory somewhere to be able to get the SHA256 of the file. 
+1. We also need the file being in memory for each of the engines. 
+1. So instead of the `FileReadyForProcess`-message triggers separate docker engines that each need to get the file in memory. 
+    1. Then the file server initiates docker in docker and startup each of the engine dockers: making the file already available in memory available to the engine dockers. 
+    1. The engine dockers does not anything about where they are executed. 
+
+So the file and engine setup would look something like this:
+```
+graph TD
+    ApiGaveway --> FileAPI
+    subgraph File Server Container
+        FileAPI[File Server]
+        FileAPI-->|Initiate| Engine1[Engine]
+        FileAPI-->|Initiate| Engine2[Engine]
+        FileAPI-->|Initiate| EngineX[Engine]
+        subgraph Engine1Container
+            Engine1
+        end
+        subgraph Engine2Container
+            Engine2
+        end
+        subgraph EngineXContainer
+            EngineX
+        end
+    end
+    FileAPI --> FileColdStorage[(Cold storage)]
+    FileAPI -->|publish| FileReadyForProcess-Fanout
+    Engine1-->|publish| NewEngineResultQueue-Fanout
+    Engine2-->|publish| NewEngineResultQueue-Fanout
+    EngineX-->|publish| NewEngineResultQueue-Fanout
+```
+
+
 # Design mentalities
 
 ## Minimalistic approach 
