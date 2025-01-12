@@ -66,4 +66,8 @@ Maybe we should just use the bit representation of the hash, because increasing 
 
 ## Related to this is replica sets 
 
-After initial setup there will be quite few writes comapared to reads. So there will be a benefit in a Primary/Secondary node setup. 
+After initial setup there will be quite few writes compared to reads. So there will be a benefit in a Primary/Secondary node setup. 
+
+Have uneven number of nodes in the replica cluster, to ensure that it is always possible to get a majority vote. 
+
+Else go through the long list of best practice for a replica set. 
