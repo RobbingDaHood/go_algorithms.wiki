@@ -19,4 +19,12 @@ I lean towards this solution.
 
 ## Else it is just standard best practice 
 
-TBD 
+When it comes to all the reads, then that should quite evenly distributed so a round robin is likely simple and fine. 
+
+When it comes to uploading files, then we should clearly favor Latency based routing and then load. There can be some long running operations for those uploads. 
+
+### Checklist
+1. Healthchecks
+1. Timeouts
+1. Rate limits
+1. Circuit breakers
