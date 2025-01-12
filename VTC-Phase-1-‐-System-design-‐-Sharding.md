@@ -17,7 +17,7 @@ Even if we do not do this, then there is still very little coupling between file
 
 ## Is MinIO's Distributed Mode sufficient? 
 
-The idea being that if we put every file in one bucket, then maybe MinIOs 
+It helps but is likely not enough. 
 
 ## Bucket sharding 
 
