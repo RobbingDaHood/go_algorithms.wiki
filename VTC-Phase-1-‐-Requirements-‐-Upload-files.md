@@ -51,7 +51,7 @@ It is not clear if analyzed pr. day is also uploaded.
 1. 10% of daily users upload files average size of 100 MB 
     1. Average throughput 100.000 * 500 MB = 100 TB / day
 
-## Real life case: Based on the numbers from the home page: 
+## Real life case, very easy: Based on the numbers from the home page: 
 
 1. One million uploads pr. day averaging 500 KB 
     1. 100.000.000 * 500 MB = 500 GB / day
