@@ -17,7 +17,9 @@ Even if we do not do this, then there is still very little coupling between file
 
 ## Is MinIO's Distributed Mode sufficient? 
 
-It helps but is likely not enough. 
+I could not find any recommendation about "Distributed mode" were sufficient. 
+
+There is a small management overhead in maintaining a manual sharding beside this, so performance testing is likely needed. 
 
 ## Bucket sharding 
 
