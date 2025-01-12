@@ -48,6 +48,8 @@ https://codingharbour.com/apache-kafka/what-is-a-consumer-group-in-kafka/
 1. Have a "shared subscription" for each engine type: https://pulsar.apache.org/docs/4.0.x/concepts-messaging/#shared 
 1. Likely want to configure the "broker" with `allowAutoTopicCreation=false` (It defaults to true) 
 
+![image](https://github.com/user-attachments/assets/a8922fe7-2bb2-49d7-a1c9-aad394292c0c)
+
 ## Remember: Retry letter and dead letter queues 
 
 ## Relax persisting of the queues? 
