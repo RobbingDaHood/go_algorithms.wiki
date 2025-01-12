@@ -14,7 +14,7 @@ Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a bet
 openapi: 3.0.3
 info:
   title: API gateway of Virus Total Clone
-  version: 0.1.0
+  version: 1.0.0
 paths:
   /files:
     put:
@@ -59,6 +59,13 @@ paths:
       responses:
         '200':
           description: "File uploaded successfully."
+          headers:
+            Location:
+              description: The URL of the newly created resource. Is not provided when uploading a part of a multipart upload. 
+              required: false
+              schema:
+                type: string
+                example: "/files/12345"
           content:
             application/json:
               schema:
@@ -170,6 +177,20 @@ paths:
       responses:
         '200':
           description: Report retrieved successfully.
+          headers:
+            Cache-Control:
+              description: Controls caching of the response. The report is expected to be immutable after the last engine result is stored, from that point it can be cached indefinetly. 
+              required: true
+              schema:
+                type: string
+                example: "no-store"
+            Expires:
+              description: See Cache-Control header description. 
+              required: true
+              schema:
+                type: string
+                format: date-time
+                example: "2025-01-01T00:00:00Z"
           content:
             application/json:
               schema:
@@ -246,7 +267,7 @@ components:
           type: string
           description: The SHA256 of the file
         size:
-          type: string
+          type: integer
           description: The file size
         name:
           type: string
