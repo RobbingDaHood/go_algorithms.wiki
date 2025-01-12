@@ -14,7 +14,7 @@ Copy paste the swagger to here: https://forge.etsi.org/swagger/editor/ for a bet
 openapi: 3.0.3
 info:
   title: API gateway of Virus Total Clone
-  version: 1.0.0
+  version: 0.1.0
 paths:
   /files:
     put:
