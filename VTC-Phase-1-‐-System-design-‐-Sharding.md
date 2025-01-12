@@ -12,3 +12,7 @@
 As long as we can query `GET /files/{id}` in the whole world so we can ensure not uploading duplicates, then after the engine is done with the files it could be put in cold storage. 
 
 Even if we do not do this, then there is still very little coupling between files and reports. 
+
+# Sharding file storage 
+
+# Sharding report storage 
