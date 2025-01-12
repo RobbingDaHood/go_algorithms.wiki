@@ -21,6 +21,8 @@ I could not find any recommendation about "Distributed mode" were sufficient.
 
 There is a small management overhead in maintaining a manual sharding beside this, so performance testing is likely needed. 
 
+Just don't list objects in the bucket without pagination :D 
+
 ## Bucket sharding 
 
 If we pick a subset of the SHA256 of the file then we should ensure a even distribution and we are able to identify the bucket solely using the id/sha of the file. 
