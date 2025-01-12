@@ -18,6 +18,23 @@
     1. It still is great with good latency, but it does not seem critical. 
     1. If we have a strict rate limit on uploads then latency becomes even less part of the overall time used. 
 
+# General solution
+
+```mermaid
+flowchart TD
+    A[Recieve uploaded file] --> B{Calculate SHA256}
+    B[Calculate SHA256] --> C{Check for duplicate}
+    C -->|IsDuplicate| D[Return SHA256 as the id of the file]
+    C -->|IsUnique| E{Parallel}
+    E --> F[Upload file to File storage]
+    E --> G[Publish File ready for process]
+    E --> D
+    D --> I{Join}
+    F --> I{Join}
+    G --> I{Join}
+    I --> J[Delete file]
+``` 
+
 # Advantage of using SHA256 as a key
 
 It is best practice for files. 
