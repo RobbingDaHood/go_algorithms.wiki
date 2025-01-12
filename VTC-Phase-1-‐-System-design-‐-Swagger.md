@@ -16,69 +16,22 @@ info:
   title: API gateway of Virus Total Clone
   version: 1.0.0
 paths:
-  /files:
-    put:
-      summary: Upload a file
-      description: "Can be used both for: Uploading a single part file, initialize the multipart process and uploading a part of a multipart file. Upload a file as a single file. If it is more than 100 MB then it is recommended to use the multipart upload: See `POST /files/{file_id}/upload/parts`. If the file already exists the id of the existing file will be returned and the uploaded file will be ignored in favour of the already uploaded file."
-      operationId: uploadFile
-      parameters:
-        - name: uploads
-          in: query
-          required: false
-          description: "Initiates a multipart upload and returns an upload ID."
-          schema:
-            type: boolean
-        - name: uploadId
-          in: query
-          required: false
-          description: "The id of the multipart upload process. Used when uploading a part."
-          schema:
-            type: string
-        - name: partId
-          in: query
-          required: false
-          description: "The part being uploaded. Used when uploading a part."
-          schema:
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-                oneOf:
-                  - type: object
-                    description: "In single part uploads OR uploading a single multipart parts then this is the file to upload."
-                    properties:
-                      file:
-                        type: string
-                        format: binary
-                    required:
-                      - file
-                  - type: object
-                    additionalProperties: false
-                    description: "When initialising the multipart upload process then the request body is empty."
+  /multipart-files:
+    post:
+      summary: Initialize the multipart upload
+      description: "Initialize the multipart upload."
+      operationId: finitializeMultipartUpload
       responses:
         '200':
-          description: "File uploaded successfully."
-          headers:
-            Location:
-              description: The URL of the newly created resource. Is not provided when uploading a part of a multipart upload. 
-              required: false
-              schema:
-                type: string
-                example: "/files/12345"
+          description: "Multipart upload successfully initialized."
           content:
             application/json:
               schema:
-                oneOf:
-                  - $ref: '#/components/schemas/FileMetadata'
-                  - type: object
-                    properties:
-                        uploadId:
-                          type: string
-                          description: "The ID of the uploaded file. Returned when initialising the multipart upload."
-                  - type: object
-                    additionalProperties: false
-                    description: "When uploading one part of a multipart upload then the body is empty"
+                type: object
+                properties:
+                    uploadId:
+                      type: string
+                      description: "The ID of the uploaded file. Returned when initialising the multipart upload."
         '400':
           description: "Bad request, invalid file upload or missing data." 
           content:
@@ -91,20 +44,104 @@ paths:
                   ErrorCode:
                     type: string
                     description: "Unique code for the error."
+  /multipart-files/{upload_id}:
     post:
       summary: Completes the multipart upload
-      description: "Completes the multipart upload"
+      description: "Completes the multipart upload. If successfull then it will return the file id of the newly uploaded file OR the id of a existing file if the upladed file is a duplicate."
       operationId: finalizeMultipartUpload
       parameters:
-        - name: uploadId
-          in: query
+        - name: upload_id
+          in: path
           required: true
-          description: "The id of the multipart upload process. Used when uploading a part."
+          description: "The id of the multipart upload to complete."
           schema:
             type: string
       responses:
         '200':
           description: "File uploaded successfully."
+          headers:
+            Location:
+              description: The URL of the newly created resource. Is not provided when uploading a part of a multipart upload. 
+              required: true
+              schema:
+                type: string
+                example: "/files/12345"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileMetadata'
+        '400':
+          description: "Bad request, invalid file upload or missing data." 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ErrorMessage:
+                    type: string
+                  ErrorCode:
+                    type: string
+                    description: "Unique code for the error."
+  /multipart-files/{upload_id}/parts/{part_id}:
+    put:
+      summary: Uploads a part of a multipart upload
+      description: "Uploads a part of a multipart upload"
+      operationId: uploadMultipart
+      parameters:
+        - name: upload_id
+          in: path
+          required: true
+          description: "The id of the multipart upload process. Used when uploading a part."
+          schema:
+            type: string
+        - name: part_id
+          in: path
+          required: true
+          description: "The id of the multipart upload process. Used when uploading a part."
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "File part uploaded successfully."
+        '400':
+          description: "Bad request, invalid file upload or missing data." 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ErrorMessage:
+                    type: string
+                  ErrorCode:
+                    type: string
+                    description: "Unique code for the error."
+  /files:
+    put:
+      summary: Upload a file
+      description: "Upload a file as a single file. If it is more than 100 MB then it is recommended to use the multipart upload: See `POST /multipart-files`. If the file already exists the id of the existing file will be returned and the uploaded file will be ignored in favour of the already uploaded file."
+      operationId: uploadFile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: "In single part uploads OR uploading a single multipart parts then this is the file to upload."
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+                - file
+      responses:
+        '200':
+          description: "File uploaded successfully."
+          headers:
+            Location:
+              description: The URL of the newly created resource. Is not provided when uploading a part of a multipart upload. 
+              required: false
+              schema:
+                type: string
+                example: "/files/12345"
           content:
             application/json:
               schema:
@@ -261,6 +298,9 @@ components:
       description: Metadata on the file
       properties:
         uploaded_time:
+          type: string
+          description: The name of the engine that generated the report.
+        id:
           type: string
           description: The name of the engine that generated the report.
         SHA256:
