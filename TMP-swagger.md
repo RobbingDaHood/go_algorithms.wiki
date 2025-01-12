@@ -1,4 +1,3 @@
-```
 openapi: 3.0.3
 info:
   title: API gateway of Virus Total Clone
@@ -7,7 +6,7 @@ paths:
   /files:
     put:
       summary: Upload a file
-      description: "Upload a file as a single file. If it is more than 100 MB then it is recommended to use the multipart upload: See `POST /files/{file_id}/upload/parts`."
+      description: "Upload a file as a single file. If it is more than 100 MB then it is recommended to use the multipart upload: See `POST /files/{file_id}/upload/parts`. If the file already exists the id of the existing file will be returned and the uploaded file will be ignored."
       operationId: uploadFile
       parameters:
         - name: uploads
@@ -203,4 +202,3 @@ components:
         - SHA256
         - size
         - name
-``` 
