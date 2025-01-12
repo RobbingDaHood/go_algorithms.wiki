@@ -9,6 +9,7 @@
 
 # Prometheus, Grafana and Kibana 
 
+Datadog looks smart: https://www.datadoghq.com/product/
 
 # Notes about alerts
 
