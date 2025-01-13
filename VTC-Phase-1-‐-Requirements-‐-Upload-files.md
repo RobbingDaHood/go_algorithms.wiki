@@ -54,7 +54,7 @@ It is not clear if analyzed pr. day is also uploaded.
 ## Real life case, very easy: Based on the numbers from the home page: 
 
 1. One million uploads pr. day averaging 500 KB 
-    1. 100.000.000 * 500 MB = 500 GB / day
+    1. 1.000.000 * 500 KB = 500 GB / day
 
 ## Spikes 
 
