@@ -9,7 +9,7 @@
 
 # Prometheus, Grafana and Kibana 
 
-Datadog looks smart: https://www.datadoghq.com/product/
+Datadog looks smart: https://www.crowdstrike.com/platform/next-gen-siem/falcon-logscale/
 
 # Notes about alerts
 
