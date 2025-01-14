@@ -1,1 +1,0 @@
-This page and subpages describe the first phases in implementing a https://www.virustotal.com/ clone. 
